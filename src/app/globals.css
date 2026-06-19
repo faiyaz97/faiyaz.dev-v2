@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /*
+   * Theme control:
+   * change only --color-bg and --color-fg to test a new monochrome palette.
+   * Every semantic color below is derived from these two values.
+   */
+  --color-bg: #f5f5f0;
+  --color-fg: #050505;
+
+  --color-surface: color-mix(in srgb, var(--color-bg) 92%, var(--color-fg) 8%);
+  --color-surface-soft: color-mix(in srgb, var(--color-bg) 85%, var(--color-fg) 15%);
+  --color-border: color-mix(in srgb, var(--color-bg) 72%, var(--color-fg) 28%);
+  --color-border-strong: color-mix(in srgb, var(--color-bg) 52%, var(--color-fg) 48%);
+  --color-muted: color-mix(in srgb, var(--color-bg) 32%, var(--color-fg) 68%);
+  --color-subtle: color-mix(in srgb, var(--color-bg) 55%, var(--color-fg) 45%);
+  --color-line-art: color-mix(in srgb, var(--color-bg) 20%, var(--color-fg) 80%);
+  --color-inverse: var(--color-bg);
+}
+
+@theme {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-fg);
+  --color-surface: var(--color-surface);
+  --color-surface-soft: var(--color-surface-soft);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-muted: var(--color-muted);
+  --color-subtle: var(--color-subtle);
+  --color-line-art: var(--color-line-art);
+  --color-inverse: var(--color-inverse);
+  --font-sketch: var(--font-hand), "Comic Sans MS", "Comic Sans", cursive;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+body::selection {
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+input,
+textarea {
+  color: var(--color-fg);
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-150%);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-fg);
+  color: var(--color-bg);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--color-fg);
+  outline-offset: 3px;
+}
+
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  outline: 1px solid var(--color-fg);
+  outline-offset: 4px;
+}
+
+.font-sketch {
+  font-family: var(--font-hand), "Comic Sans MS", "Comic Sans", cursive;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sketch-hover {
+    transition:
+      transform 180ms ease,
+      opacity 180ms ease,
+      color 180ms ease;
+  }
+
+  .sketch-hover:hover {
+    transform: translateY(-0.12rem) rotate(-0.6deg);
+  }
+
+  .sketch-hover:hover .sketch-underline {
+    opacity: 0.95;
+    transform: scaleX(1.08) translateY(0.08rem);
+  }
+
+  .sketch-panel-hover {
+    transition: transform 220ms ease;
+  }
+
+  .sketch-panel-hover:hover {
+    transform: rotate(-0.35deg) translateY(-0.18rem);
+  }
+
+  .sketch-image-hover img {
+    transition:
+      opacity 220ms ease,
+      transform 220ms ease,
+      filter 220ms ease;
+  }
+
+  .sketch-image-hover:hover img {
+    opacity: 0.72;
+    transform: scale(1.045) rotate(-0.6deg);
+  }
+
+  .sketch-image-hover .sketch-cross {
+    transition:
+      opacity 220ms ease,
+      transform 220ms ease;
+  }
+
+  .sketch-image-hover:hover .sketch-cross {
+    opacity: 0.32;
+    transform: rotate(1.2deg) scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
